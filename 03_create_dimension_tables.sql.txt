@@ -1,0 +1,48 @@
+CREATE TABLE IF NOT EXISTS public.dim_product (
+    product_key SERIAL PRIMARY KEY,
+    product_id INT NOT NULL,
+    product_name VARCHAR(100),
+    product_number VARCHAR(50),
+    list_price NUMERIC(19,4),
+    valid_from DATE,
+    valid_to DATE,
+    is_current BOOLEAN DEFAULT TRUE
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS
+    uq_dim_product_current
+ON public.dim_product (product_id)
+WHERE is_current = TRUE;
+
+
+CREATE TABLE IF NOT EXISTS public.dim_customer (
+    customer_key SERIAL PRIMARY KEY,
+    customer_id INT UNIQUE NOT NULL,
+    person_id INT,
+    first_name VARCHAR(50),
+    middle_name VARCHAR(50),
+    last_name VARCHAR(50),
+    full_name VARCHAR(150),
+    territory_id INT
+);
+
+
+CREATE TABLE IF NOT EXISTS public.dim_sales_territory (
+    territory_key SERIAL PRIMARY KEY,
+    territory_id INT UNIQUE NOT NULL,
+    territory_name VARCHAR(100),
+    country_region_code VARCHAR(10),
+    territory_group VARCHAR(50)
+);
+
+
+CREATE TABLE IF NOT EXISTS public.dim_date (
+    date_key INT PRIMARY KEY,
+    full_date DATE UNIQUE,
+    day_number INT,
+    month_number INT,
+    month_name VARCHAR(20),
+    quarter_number INT,
+    year_number INT,
+    day_name VARCHAR(20)
+);

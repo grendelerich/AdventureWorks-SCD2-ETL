@@ -1,0 +1,26 @@
+CREATE TABLE IF NOT EXISTS public.fact_sales (
+    sales_key BIGSERIAL PRIMARY KEY,
+    sales_order_id INT NOT NULL,
+    sales_order_detail_id INT UNIQUE NOT NULL,
+
+    date_key INT,
+    product_key INT,
+    customer_key INT,
+    territory_key INT,
+
+    order_qty SMALLINT,
+    unit_price NUMERIC(19,4),
+    line_total NUMERIC(19,4),
+
+    FOREIGN KEY (date_key)
+        REFERENCES public.dim_date(date_key),
+
+    FOREIGN KEY (product_key)
+        REFERENCES public.dim_product(product_key),
+
+    FOREIGN KEY (customer_key)
+        REFERENCES public.dim_customer(customer_key),
+
+    FOREIGN KEY (territory_key)
+        REFERENCES public.dim_sales_territory(territory_key)
+);

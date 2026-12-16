@@ -1,0 +1,74 @@
+-- 1. Count rows in staging tables
+SELECT COUNT(*) AS product_staging_count
+FROM stg.product_raw;
+
+SELECT COUNT(*) AS customer_staging_count
+FROM stg.customer_raw;
+
+SELECT COUNT(*) AS territory_staging_count
+FROM stg.territory_raw;
+
+SELECT COUNT(*) AS sales_staging_count
+FROM stg.sales_raw;
+
+
+-- 2. Count rows in dimension tables
+SELECT COUNT(*) AS product_versions
+FROM public.dim_product;
+
+SELECT COUNT(*) AS customer_count
+FROM public.dim_customer;
+
+SELECT COUNT(*) AS territory_count
+FROM public.dim_sales_territory;
+
+SELECT COUNT(*) AS date_count
+FROM public.dim_date;
+
+
+-- 3. Check current and historical product versions
+SELECT
+    COUNT(*) AS total_versions,
+    COUNT(*) FILTER (WHERE is_current = TRUE) AS current_products,
+    COUNT(*) FILTER (WHERE is_current = FALSE) AS historical_versions
+FROM public.dim_product;
+
+
+-- 4. View product 720 price history
+SELECT
+    product_id,
+    product_name,
+    list_price,
+    valid_from,
+    valid_to,
+    is_current
+FROM public.dim_product
+WHERE product_id = 720
+ORDER BY valid_from;
+
+
+-- 5. Check total sales records
+SELECT COUNT(*) AS total_fact_sales
+FROM public.fact_sales;
+
+
+-- 6. Check sales records with missing dimension keys
+SELECT COUNT(*) AS missing_dimension_keys
+FROM public.fact_sales
+WHERE date_key IS NULL
+   OR product_key IS NULL
+   OR customer_key IS NULL
+   OR territory_key IS NULL;
+
+
+-- 7. Check product history linked to sales
+SELECT
+    p.product_id,
+    p.list_price,
+    COUNT(*) AS sales_records
+FROM public.fact_sales f
+JOIN public.dim_product p
+    ON f.product_key = p.product_key
+WHERE p.product_id = 720
+GROUP BY p.product_id, p.list_price
+ORDER BY p.list_price;

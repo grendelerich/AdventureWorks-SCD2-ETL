@@ -1,0 +1,35 @@
+CREATE TABLE IF NOT EXISTS stg.product_raw (
+    product_id INT,
+    product_name VARCHAR(100),
+    product_number VARCHAR(50),
+    list_price NUMERIC(19,4)
+);
+
+CREATE TABLE IF NOT EXISTS stg.customer_raw (
+    customer_id INT,
+    person_id INT,
+    first_name VARCHAR(50),
+    middle_name VARCHAR(50),
+    last_name VARCHAR(50),
+    full_name VARCHAR(150),
+    territory_id INT
+);
+
+CREATE TABLE IF NOT EXISTS stg.territory_raw (
+    territory_id INT,
+    territory_name VARCHAR(100),
+    country_region_code VARCHAR(10),
+    territory_group VARCHAR(50)
+);
+
+CREATE TABLE IF NOT EXISTS stg.sales_raw (
+    sales_order_id INT,
+    sales_order_detail_id INT,
+    order_date TIMESTAMP,
+    customer_id INT,
+    territory_id INT,
+    product_id INT,
+    order_qty SMALLINT,
+    unit_price NUMERIC(19,4),
+    line_total NUMERIC(19,4)
+);
